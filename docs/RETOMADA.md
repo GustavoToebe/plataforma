@@ -27,6 +27,8 @@
   - `RedefinicaoDeSenha`: `solicitar` (resposta igual exista ou não a conta, trabalho num `DespachoDeEmail`, limite por IP e por e-mail), `redefinir` (uso único, prazo de 30 min, MFA obrigatório quando ativo, limite por conta, sobe a versão das credenciais pela função do sistema e encerra as sessões) e `emitirConvite` (token com prazo do app, para o Servirea largar a tabela própria). Link com o token no fragmento. Migration `V2__redefinicao_token.sql` no schema `plataforma`.
   - Decisões e uso: README, "Módulo auth". Nenhum campo novo em `AuthProperties` e nenhum método novo em `UsuariosDaAutenticacao`: quem não liga `plataforma.auth.email.habilitado` e `plataforma.auth.redefinicao.habilitado` não percebe a versão.
 
+- **1.10.1** (PR sobre a `main`, tag só depois da revisão): `plataforma-parent` sobe o Spring Boot de 4.1.1 para 4.1.4 (Tomcat 11.0.30, Jackson 2.21.9 e 3.1.9, Spring Security 7.1.4). Sem mudança de código. Quem adotar pode tirar do próprio `pom.xml` os overrides `tomcat.version`, `jackson-2-bom.version`, `jackson-bom.version` e `spring-boot-security`.
+
 - **`@plataforma/web` 0.1.0** (pasta `web/`, tag `web-v0.1.0`): TypeScript puro para os fronts, fora do reator Maven. `destino-api`, `formatos` (as regras do `Formatos.java`, sem RG e sexo), `erros` (`ErroApi`, `mensagemApi`), `autenticacao` (refresh compartilhado, XSRF só em escrita, desistir só com 401/403) e `tokens` (os 3 pilares do design). Release do GitHub com o `.tgz`, sem token. O `consultoria-app` adota na sequência; os fronts Angular adotam depois.
 
 Versão publicada não muda: correção vira versão nova. Os sistemas adotam os módulos a partir da 1.6.0 (a Fase 5 usa a 1.7.0 e, no Servirea, a 1.8.0; a Fase 8 usa a 1.9.0; as 1.1.0–1.5.0 ficam publicadas, sem uso).
